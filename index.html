@@ -14,7 +14,7 @@ main{flex:1;min-width:300px;display:flex;flex-direction:column;align-items:cente
 h1{font-size:18px;margin:0 0 12px}h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:16px 0 6px}
 label{display:block;font-size:12px;color:var(--mu);margin:6px 0 2px}
 input[type=text]{width:100%;padding:7px 9px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
-input[type=range]{width:100%;accent-color:var(--ac)}input[type=file]{width:100%;font-size:12px;color:var(--mu)}
+textarea{width:100%;padding:7px 9px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;resize:vertical}input[type=range]{width:100%;accent-color:var(--ac)}input[type=file]{width:100%;font-size:12px;color:var(--mu)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg label{flex:1 1 40%;margin:0;color:var(--tx)}.seg input{display:none}
 .seg span{display:block;text-align:center;padding:8px;border:1px solid var(--ln);border-radius:8px;cursor:pointer}
 .seg input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac)}
@@ -34,9 +34,9 @@ canvas{max-width:100%;max-height:calc(100vh - 90px);width:auto;height:auto;borde
 <h2>Text</h2>
 <label>Heading</label><input type="text" id="title">
 <div class="row"><div><label>Year</label><input type="text" id="year" value="2026"></div><div><label>Vertical word</label><input type="text" id="wrapped" value="WRAPPED"></div></div>
-<label>Footer link text</label><input type="text" id="foot" value="SPOTIFY.COM/WRAPPED">
+<label>Footer link text</label><input type="text" id="foot" value="YOURBRAND.COM">
 <div class="row"><div><label>Left stat label</label><input type="text" id="l1" value="TOP FAN %"></div><div><label>Right stat label</label><input type="text" id="l2" value="GLOBAL FAN #"></div></div>
-<h2>Your logo</h2><label>Logo image (replaces the Spotify logo everywhere)</label><input type="file" id="lg" accept="image/*"><label class="chk"><input type="checkbox" id="uselogo" checked> Use my logo</label><label>Logo size</label><input type="range" id="lgs" min=".5" max="2.5" step=".05" value="1">
+<h2>Your logo</h2><label>Your logo (PNG with transparent background works best)</label><input type="file" id="lg" accept="image/*"><label class="chk"><input type="checkbox" id="uselogo" checked> Use my logo</label><label class="chk"><input type="checkbox" id="lgt" checked> Match theme colour (single-colour logo)</label><label>Logo size</label><input type="range" id="lgs" min=".5" max="2.5" step=".05" value="1">
 <h2>Look</h2>
 <label class="chk"><input type="checkbox" id="tilt" checked> Card tilt</label>
 <label class="chk"><input type="checkbox" id="spark" checked> Sparkles</label>
@@ -50,7 +50,7 @@ canvas{max-width:100%;max-height:calc(100vh - 90px);width:auto;height:auto;borde
 <script>
 const $=s=>document.querySelector(s),cv=$('#cv'),c=cv.getContext('2d');
 const S={m:'5',f:'916',t:{1:'My Top Artist',5:'My Top Artists'}};
-const A=[['Anirudh Ravichander','0.5%','84,748','762'],['Sai Abhyankkar','0.1%','35,482','827'],['Sushin Shyam','0.5%','35,054','540'],['Jakes Bejoy','0.5%','65,052','563'],['Vishnu Vijay','0.5%','24,355','581']].map((a,i)=>({n:a[0],f:a[1],g:a[2],c:a[3],r:['1ST','2ND','3RD','4TH','5TH'][i]+' TOP ARTIST',fs:['1 Jan','2 Jan','2 Jan','2 Jan','6 Jan'][i],dl:['180','147','59','69','56'][i],tp:['240','102','40','63','85'][i],ts:'Top song name',timg:null,img:null,z:1,x:0,y:0}));
+const A=[['Anirudh\nRavichander','0.5%','84,748','762'],['Sai\nAbhyankkar','0.1%','35,482','827'],['Sushin Shyam','0.5%','35,054','540'],['Jakes Bejoy','0.5%','65,052','563'],['Vishnu Vijay','0.5%','24,355','581']].map((a,i)=>({n:a[0],f:a[1],g:a[2],c:a[3],r:['1ST','2ND','3RD','4TH','5TH'][i]+' TOP ARTIST',fs:['1 Jan','2 Jan','2 Jan','2 Jan','6 Jan'][i],dl:['180','147','59','69','56'][i],tp:['240','102','40','63','85'][i],ts:'Top song name',timg:null,img:null,z:1,x:0,y:0}));
 const LAV='#a69df7',nc=document.createElement('canvas');nc.width=nc.height=300;
 {const x=nc.getContext('2d'),d=x.createImageData(300,300);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}x.putImageData(d,0,0)}
 const PAT=c.createPattern(nc,'repeat');
@@ -58,10 +58,10 @@ function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t
 function grain(w,h,a){c.save();c.globalCompositeOperation='overlay';c.globalAlpha=a*.6*+$('#grain').value;c.fillStyle=PAT;c.fillRect(0,0,w,h);c.restore()}
 function rad(x,y,r,rgb,a,w,h){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(0,0,w,h)}
 function star(x,y,s){c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x+s*.1,y-s*.1,x+s,y);c.quadraticCurveTo(x+s*.1,y+s*.1,x,y+s);c.quadraticCurveTo(x-s*.1,y+s*.1,x-s,y);c.quadraticCurveTo(x-s*.1,y-s*.1,x,y-s);c.fill()}
-function logo(x,y,r,bg,fg){if(LG&&$('#uselogo').checked){const L=x<200,bh=2*r*+$('#lgs').value,s=Math.min(bh/LG.height,(L?bh*3:bh*1.6)/LG.width),w=LG.width*s,h=LG.height*s;c.drawImage(LG,L?x-r:x-w/2,y-h/2,w,h);return}c.save();c.translate(x,y);c.fillStyle=bg;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.strokeStyle=fg;c.lineCap='round';
-[[-.5,-.27,-.45,.5,-.2,.17],[-.42,.03,-.15,.42,.07,.14],[-.32,.32,.15,.32,.34,.12]].forEach(a=>{c.lineWidth=a[5]*r;c.beginPath();c.moveTo(a[0]*r,a[1]*r);c.quadraticCurveTo(0,a[2]*r,a[3]*r,a[4]*r);c.stroke()});c.restore()}
+function logo(x,y,r,bg,fg){if(LG&&$('#uselogo').checked){const L=x<200,bh=2*r*+$('#lgs').value,s=Math.min(bh/LG.height,(L?bh*3:bh*1.6)/LG.width),w=LG.width*s,h=LG.height*s;let im=LG;if($('#lgt').checked){const k=Math.min(1,300/Math.max(LG.width,LG.height)),tw=Math.max(1,Math.round(LG.width*k)),th=Math.max(1,Math.round(LG.height*k)),tc=document.createElement('canvas');tc.width=tw;tc.height=th;const tx=tc.getContext('2d');tx.drawImage(LG,0,0,tw,th);tx.globalCompositeOperation='source-in';tx.fillStyle=bg;tx.fillRect(0,0,tw,th);im=tc}c.drawImage(im,L?x-r:x-w/2,y-h/2,w,h);return}return;
+}
 function path(w,h){const a=w*.3,b=w*.045;c.beginPath();c.moveTo(a,0);c.lineTo(w-b,0);c.arcTo(w,0,w,b,b);c.lineTo(w,h-b);c.arcTo(w,h,w-b,h,b);c.lineTo(b,h);c.arcTo(0,h,0,h-b,b);c.lineTo(0,a);c.arcTo(0,0,a,0,a);c.closePath()}
-function lines(n,w){let fs=w*.165;c.font=`700 ${fs}px "Barlow Condensed"`;const mw=w*.76;if(c.measureText(n).width<=mw)return{fs,L:[n]};
+function lines(n,w){let fs=w*.165;c.font=`700 ${fs}px "Barlow Condensed"`;const mw=w*.76;const L0=n.split('\n').map(s=>s.trim()).filter(Boolean);if(!L0.length)L0.push('');{const m=Math.max(...L0.map(s=>c.measureText(s).width));if(m>mw)fs*=mw/m;return{fs,L:L0}}
 const p=n.trim().split(/\s+/);if(p.length<2)return{fs:fs*mw/c.measureText(n).width,L:[n]};
 let k0=1,bd=1e9;for(let k=1;k<p.length;k++){const d=Math.abs(p.slice(0,k).join(' ').length-p.slice(k).join(' ').length);if(d<bd){bd=d;k0=k}}
 const L=[p.slice(0,k0).join(' '),p.slice(k0).join(' ')],m=Math.max(...L.map(s=>c.measureText(s).width));if(m>mw)fs*=mw/m;return{fs,L}}
@@ -82,7 +82,7 @@ g=c.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,'#f4f4f8');g.addC
 if($('#spark').checked){const R=rng(i*97+13);c.fillStyle='#fff';for(let k=0;k<(w>600?90:60);k++){const x=R()*w*.86,y=h*(.25+R()*.72),s=w*(.004+R()*.009);c.globalAlpha=.25+R()*.6;star(x,y,s)}c.globalAlpha=1}
 // text
 const nl=lines(d.n,w);c.textBaseline='alphabetic';c.textAlign='left';c.font=`700 ${nl.fs}px "Barlow Condensed"`;
-nl.L.forEach((s,k)=>{const y=h*.79-(nl.L.length-1-k)*nl.fs*.93,q=c.createLinearGradient(0,y-nl.fs,0,y);q.addColorStop(0,'#fff');q.addColorStop(1,'#d6d2ff');c.fillStyle=q;c.shadowColor='rgba(30,10,100,.35)';c.shadowBlur=w*.01;c.fillText(s,w*.062,y)});c.shadowColor='transparent';
+nl.L.forEach((s,k)=>{const y=h*.79-(nl.L.length-1-k)*nl.fs*.93,q=c.createLinearGradient(0,y-nl.fs,0,y);q.addColorStop(0,'#fff');q.addColorStop(1,'#d6d2ff');c.fillStyle=q;c.fillText(s,w*.062,y)});c.shadowColor='transparent';
 c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=w*.003;c.beginPath();c.moveTo(w*.058,h*.805);c.lineTo(w*.795,h*.805);c.stroke();
 c.fillStyle='#fff';c.font=`800 ${w*.03}px Archivo`;c.letterSpacing='-1px';c.fillText($('#l1').value,w*.06,h*.853);c.fillText($('#l2').value,w*.37,h*.853);c.letterSpacing='0px';
 c.font=`600 ${w*.092}px "Barlow Condensed"`;c.fillText(d.f,w*.06,h*.92);c.fillText(d.g,w*.37,h*.92);
@@ -97,7 +97,7 @@ c.restore()}
 function put(d,i,cx,cy,w,h,deg){c.save();c.translate(cx,cy);if($('#tilt').checked)c.rotate(deg*Math.PI/180);c.translate(-w/2,-h/2);card(d,i,w,h);c.restore()}
 function draw(){
 if(S.m=='s'){song();return}
-if(S.m=='r'){reveal();return}
+if(S.m=='r'){reveal2();return}
 if(S.m=='p'){plist();return}
 if(S.m=='1'&&S.f=='45'){art45();return}
 const W=1080,H=S.f=='916'?1920:1350,one=S.m=='1';cv.width=W;cv.height=H;
@@ -105,7 +105,7 @@ c.fillStyle='#14121d';c.fillRect(0,0,W,H);rad(W*.95,H*.98,W*1.15,'92,72,210',.8,
 c.fillStyle=LAV;c.textAlign='center';c.textBaseline='alphabetic';c.font='800 62px Outfit';c.fillText(S.t[S.m],W/2+8,S.f=='916'?178:118);
 if(one){S.f=='916'?put(A[0],0,540,955,950,1275,2):put(A[0],0,540,690,740,993,2)}
 else{c.save();c.translate(0,S.f=='916'?0:-70);[[0,350,525,375,520,-4],[1,728,548,335,465,4],[2,240,1020,322,440,-4],[4,840,1025,290,430,3],[3,545,1020,308,430,-3]].forEach(p=>put(A[p[0]],p[0],p[1],p[2],p[3],p[4],p[5]));c.restore();
-if(S.f=='916'&&$('#list').checked){c.textBaseline='middle';A.forEach((a,k)=>{const y=1352+78*k;c.font='800 44px Outfit';const nw=c.measureText(a.n).width;c.font='500 38px Outfit';const iw=c.measureText(String(k+1)).width,t=iw+46+nw,x=W/2-t/2;c.textAlign='left';c.fillStyle=LAV;c.fillText(String(k+1),x,y);c.font='800 44px Outfit';c.fillText(a.n,x+iw+46,y)})}}
+if(S.f=='916'&&$('#list').checked){c.textBaseline='middle';A.forEach((a0,k)=>{const a={n:a0.n.replace(/\n/g,' ')};const y=1352+78*k;c.font='800 44px Outfit';const nw=c.measureText(a.n).width;c.font='500 38px Outfit';const iw=c.measureText(String(k+1)).width,t=iw+46+nw,x=W/2-t/2;c.textAlign='left';c.fillStyle=LAV;c.fillText(String(k+1),x,y);c.font='800 44px Outfit';c.fillText(a.n,x+iw+46,y)})}}
 const fy=S.f=='916'?1835:1262;logo(120,fy,52,LAV,'#2a2368');c.textAlign='right';c.textBaseline='middle';c.fillStyle=LAV;c.font='800 50px Outfit';c.fillText($('#foot').value,1015,fy+6);credit(W,H);
 }
 // ---- official 4:5 artist card (exact SVG geometry) + playlists ----
@@ -179,6 +179,33 @@ put2(A[0],0,540,1010,sc,sc,0,fa,false);
 [[170,760,34],[930,640,26],[150,1220,20],[960,1560,46],[300,1640,22],[850,1330,16],[1000,860,18],[90,1000,28]].forEach((s,k)=>{c.save();c.globalAlpha=fa*(.5+.5*Math.sin(t*3+k*1.7));c.fillStyle='#cfeeff';c.shadowColor='#7fd0ff';c.shadowBlur=24;star(s[0],s[1],s[2]);c.restore()});
 c.save();c.globalAlpha=fa;c.beginPath();c.roundRect(440,1750,420,88,44);c.fillStyle='#fff';c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(90,1775);c.lineTo(90,1815);c.moveTo(72,1798);c.lineTo(90,1816);c.lineTo(108,1798);c.stroke();c.restore();rtxt(V('rb'),650,1794,32,800,'#111',fa,360);rtxt('Next',90,1740,22,500,'#fff',fa*.8,100)}
 grain(W,H,.45);c.restore()}
+// ---- Top 5 reveal v2: exact geometry from the supplied 402x874 SVG frames ----
+const DW=325,DH=454,SC=1920/874,OXr=(1080-402*SC)/2;
+function pk(rot,ox,oy,y0,y1){c.save();c.translate(201+ox,492+oy);c.rotate(rot);c.translate(-176,-262);c.beginPath();c.rect(0,y0,352,y1-y0);c.clip();
+let g=c.createLinearGradient(-21.7,153.2,369.3,328.2);[[0,'#FEFFF0'],[.18,'#A5FFEE'],[.38,'#E9C7EF'],[.58,'#8DEBDD'],[.78,'#E2D3F3'],[1,'#F6FFF4']].forEach(s=>g.addColorStop(s[0],s[1]));c.fillStyle=g;c.fillRect(0,0,352,524);
+er(255,210,125,205,0,'219,132,221',.7);er(-10,340,100,280,0,'255,255,255',1);er(260,455,130,105,0,'179,255,242',.9);grain(352,524,.5);
+c.fillStyle='#D9FFF5';c.fillRect(0,0,352,31);c.fillRect(0,493,352,31);c.globalAlpha=.7;for(let k=0;k<8;k++){c.fillStyle=['#fff','#B2EAE9','#D9C9EA'][k%3];c.fillRect(0,k*4,352,2);c.fillRect(0,493+k*4,352,2)}c.globalAlpha=1;
+const L=V('rp1').split('|');let fs=150;c.font=`800 ${fs}px "Barlow Condensed"`;const mx=Math.max(...L.map(s=>c.measureText(s).width));fs=Math.min(150,fs*255/mx);c.font=`800 ${fs}px "Barlow Condensed"`;c.fillStyle='#000';c.textAlign='left';c.textBaseline='alphabetic';L.forEach((s,k)=>c.fillText(s,22,362-(L.length-1-k)*fs*.9));
+logo(326.5,80.5,23.5,'#000','#D9FFF5');c.save();c.translate(322,102);c.rotate(Math.PI/2);c.textBaseline='middle';c.fillStyle='#000';c.font='700 40px Archivo';c.letterSpacing='-1px';c.fillText($('#year').value+$('#wrapped').value,0,0);c.restore();
+c.letterSpacing='0px';c.font='800 13px Archivo';c.textBaseline='alphabetic';c.fillText(V('rp2'),22,466);c.textAlign='right';c.fillText(V('rp3'),345,466);c.restore()}
+function put3(d,i,cx,cy,sx,sy,rot,a,face){c.save();c.globalAlpha=a;c.translate(cx,cy);c.rotate(rot);c.scale(Math.max(.02,sx),sy);c.translate(-DW/2,-DH/2);face?backc(d,i,DW,DH):card(d,i,DW,DH);c.restore()}
+function dk2(a,sc){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(183.5,445);c.scale(sc,sc);c.translate(-DW/2,-DH/2);path(DW,DH);c.fillStyle='#08080e';c.fill();c.clip();c.fillStyle='rgba(255,255,255,.06)';c.fillRect(DW*.86,0,DW*.14,DH);c.restore()}
+function reveal2(){c.save();const W=1080,H=1920,t=T,LV='#9c8cf7',Tc=5.6,SD=3,O=[4,3,2,1];if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}c.globalAlpha=1;c.globalCompositeOperation='source-over';c.letterSpacing='0px';c.shadowColor='transparent';
+c.fillStyle='#09090B';c.fillRect(0,0,W,H);c.save();c.translate(OXr,0);c.scale(SC,SC);er(110,135,300,325,0,'85,48,200',.42);er(390,805,240,325,0,'69,32,168',.42);
+const ia=ez(t/.6)*(1-ez((t-2.8)/.6));rtxt(V('ri1'),201,426,26,500,LV,ia,380);rtxt(V('ri2'),201,456,26,500,LV,ia,380);rtxt(V('ri3'),201,495,15,500,LV,ia*.8,380);
+if(t<5.9){const up=ez((t-2.4)/1.2),oy=546*(1-up),ra=ez((t-4.4)/1),bd=ez((t-4.7)/.9);if(ra>0)er(210,227,145,90,0,'161,140,255',.55*ra*(1-bd));
+c.save();c.globalAlpha=1-bd;pk(-.035*ra,0,oy+bd*70,ra>0?31:0,524);c.restore();if(ra>0){c.save();c.globalAlpha=1-ez((t-5.1)/.5);pk(-.15*ra,ra*20,oy-ra*125,0,31);c.restore()}
+const ha=ez((t-3.4)/.4)*(1-ez((t-4.4)/.3))*.6;V('rh').split('|').forEach((s,k)=>rtxt(s,201,785+k*22,15,500,'#d8d8f0',ha,380))}
+if(t>=4.9&&t<18.7){const q=Math.max(0,t-Tc),jj=Math.min(3,Math.floor(q/SD)),u=q-jj*SD,end=t>=Tc+4*SD,en=ez((t-4.9)/.6),sw=end?1:ez((u-2.3)/.7),k0=jj==0?.92+.08*en:1,a0=jj==0?en:1,fx=183.5,fy=445;
+rtxt('#'+(5-jj-((end||u>2.65)?1:0)),201,173,26,800,LV,a0,100);
+for(let k=4;k>0;k--){c.save();c.globalAlpha=a0*(1-.13*k);c.translate(21+9*k,218+9*k);path(DW,DH);const g=c.createLinearGradient(0,0,0,DH);[[0,'#f3d98a'],[.3,'#9fc3ea'],[.58,'#5a46c8'],[1,'#a6d676']].forEach(s=>g.addColorStop(s[0],s[1]));c.fillStyle=g;c.fill();c.restore()}
+if(jj<3)put3(A[O[jj+1]],O[jj+1],fx,fy,.94+.06*sw,.94+.06*sw,0,1,false);else dk2(end?1-ez((t-17.9)/.7):1,1+.08*(end?ez((t-17.6)/1):0));
+if(!end){const f=cl((u-.9)/.6);put3(A[O[jj]],O[jj],fx+sw*420,fy+sw*25,Math.abs(Math.cos(f*Math.PI))*k0,k0,sw*.25,a0,f>.5)}
+V('rt').split('|').forEach((s,k)=>rtxt(s,201,769+k*22,15,500,'#fff',.85*a0*(end?0:1),380))}
+if(t>=18.4){const fa=ez((t-18.5)/.6),sc=.98*(.94+.06*ez((t-18.5)/.9));rtxt(V('rf1'),201,112,24,800,LV,fa,380);const w2=V('rf2').split(' '),m=Math.ceil(w2.length/2);rtxt(w2.slice(0,m).join(' '),201,144,14,500,'#b4abf7',fa,380);rtxt(w2.slice(m).join(' '),201,164,14,500,'#b4abf7',fa,380);put3(A[0],0,201,470,sc,sc,0,fa,false);
+[[40,300,16],[360,230,12],[30,520,10],[370,660,22],[110,730,10],[320,560,8],[390,350,9],[15,420,13]].forEach((s,k)=>{c.save();c.globalAlpha=fa*(.5+.5*Math.sin(t*3+k*1.7));c.fillStyle='#cfeeff';c.shadowColor='#7fd0ff';c.shadowBlur=10;star(s[0],s[1],s[2]);c.restore()});
+c.save();c.globalAlpha=fa;c.beginPath();c.roundRect(130,808,200,40,20);c.fillStyle='#fff';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(36,826);c.lineTo(36,846);c.moveTo(28,838);c.lineTo(36,847);c.lineTo(44,838);c.stroke();c.restore();rtxt(V('rb'),230,829,15,800,'#111',fa,170);rtxt('Next',36,810,10,500,'#fff',fa*.8,40)}
+c.restore();grain(W,H,.45);c.restore()}
 let LG=null;$('#lg').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{LG=im;draw()};im.src=URL.createObjectURL(f)};
 // ---- animated Top Song ----
 let T=10,playing=false,t0=0,RC=null;const SI={cover:null,grid:[]};
@@ -218,7 +245,7 @@ RC.onstop=()=>{const b=new Blob(ch,{type:m.split(';')[0]}),a=document.createElem
 $('#rec').textContent='Recording...';RC.start();play()};
 // UI
 const arts=$('#arts');A.forEach((a,i)=>{const d=document.createElement('details');d.dataset.i=i;if(!i)d.open=true;
-d.innerHTML=`<summary>Artist ${i+1}</summary><label>Name</label><input type="text" data-k="n" value="${a.n}"><div class="row"><div><label>Top fan %</label><input type="text" data-k="f" value="${a.f}"></div><div><label>Global fan #</label><input type="text" data-k="g" value="${a.g}"></div></div><label>Card number (side)</label><input type="text" data-k="c" value="${a.c}"><label>Side label</label><input type="text" data-k="r" value="${a.r}"><label>Reveal back: first stream</label><input type="text" data-k="fs" value="${a.fs}"><div class="row"><div><label>Days listened</label><input type="text" data-k="dl" value="${a.dl}"></div><div><label>Tracks played</label><input type="text" data-k="tp" value="${a.tp}"></div></div><label>Top song name</label><input type="text" data-k="ts" value="${a.ts}"><label>Top song cover</label><input type="file" accept="image/*" data-k="timg"><label>Photo</label><input type="file" accept="image/*" data-k="img"><label>Zoom</label><input type="range" data-k="z" min="1" max="3" step=".01" value="1"><label>Shift left / right</label><input type="range" data-k="x" min="-1" max="1" step=".01" value="0"><label>Shift up / down</label><input type="range" data-k="y" min="-1" max="1" step=".01" value="0">`;arts.appendChild(d)});
+d.innerHTML=`<summary>Artist ${i+1}</summary><label>Name (Enter = new line)</label><textarea data-k="n" rows="2">${a.n}</textarea><div class="row"><div><label>Top fan %</label><input type="text" data-k="f" value="${a.f}"></div><div><label>Global fan #</label><input type="text" data-k="g" value="${a.g}"></div></div><label>Card number (side)</label><input type="text" data-k="c" value="${a.c}"><label>Side label</label><input type="text" data-k="r" value="${a.r}"><label>Reveal back: first stream</label><input type="text" data-k="fs" value="${a.fs}"><div class="row"><div><label>Days listened</label><input type="text" data-k="dl" value="${a.dl}"></div><div><label>Tracks played</label><input type="text" data-k="tp" value="${a.tp}"></div></div><label>Top song name</label><input type="text" data-k="ts" value="${a.ts}"><label>Top song cover</label><input type="file" accept="image/*" data-k="timg"><label>Photo</label><input type="file" accept="image/*" data-k="img"><label>Zoom</label><input type="range" data-k="z" min="1" max="3" step=".01" value="1"><label>Shift left / right</label><input type="range" data-k="x" min="-1" max="1" step=".01" value="0"><label>Shift up / down</label><input type="range" data-k="y" min="-1" max="1" step=".01" value="0">`;arts.appendChild(d)});
 let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(draw)};
 function sync(){const s=S.m=='s';if(s||S.m=='r'){$('#title').value='(not used here)'}else{pause();$('#title').value=S.t[S.m]}pause();const r=S.m=='r';$('#songp').style.display=(s||r)?'':'none';$('#songf').style.display=s?'':'none';$('#revp').style.display=r?'':'none';T=DUR();$('#tl').max=DUR();$('#tl').value=T;$('#artp').style.display=(s||S.m=='p')?'none':'';$('#plp').style.display=S.m=='p'?'':'none';[...arts.children].forEach((d,i)=>d.style.display=(S.m=='1'&&i>0)?'none':'');$('#listw').style.display=S.m=='5'?'flex':'none'}
 document.addEventListener('input',e=>{const t=e.target;
